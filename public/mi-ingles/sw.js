@@ -1,6 +1,6 @@
 // Guarda la app completa en el teléfono para que abra sin internet.
 // Al cambiar cualquier archivo, sube el número de la versión.
-const CACHE = 'mi-ingles-3';
+const CACHE = 'mi-ingles-4';
 const FILES = ['./index.html', './app.css', './content.js', './engine.js', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

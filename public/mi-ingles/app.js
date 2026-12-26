@@ -274,7 +274,7 @@ function sessionView() {
 // ---------- Primera vez ----------
 function testView() {
   if (V.t === undefined) {
-    const inst = ios && !installed ? `<div class="card warn"><h2>Primero ponla en tu pantalla de inicio</h2><p>El avance que hagas en Safari no pasa al ícono. Toca Compartir, luego «Agregar a inicio», y abre Mi Inglés desde ahí.</p></div>` : '';
+    const inst = ios && !installed ? `<div class="card warn"><h2>Primero ponla en tu pantalla de inicio</h2><p>El avance que hagas en Safari no pasa al ícono. Toca el menú de Safari (las rayitas), Compartir y «Agregar a inicio». Luego abre Mi Inglés desde su ícono.</p></div>` : '';
     return `<main class="step"><p class="kick">Mi Inglés</p><h1>Inglés para tu trabajo, en sesiones cortas</h1><p>Contesta ${TEST.length} preguntas y te digo con qué ruta empezar. Si no sabes una, dilo: así sale mejor.</p>${inst}<button class="btn main" data-a="teststart">Empezar la prueba</button>
       <h2>¿Ya hiciste EF SET?</h2><p>Entonces elige tu ruta directo.</p><div class="row"><button class="btn" data-a="route" data-r="A">Salí A1 o A2</button><button class="btn" data-a="route" data-r="B">Salí B1 o más</button></div>
       <p><label class="btn file">Tengo un respaldo<input type="file" accept=".json,application/json" data-c="import"></label></p>${msg()}</main>`;
@@ -298,11 +298,11 @@ const backupDue = () => Object.keys(st.done).length > 0 && (!st.lastBackup || da
 function hoyView() {
   const a = agenda(st, now());
   let h = '';
-  if (ios && !installed) h += `<div class="card warn"><h2>Estás en Safari</h2><p>Lo que avances aquí no pasa al ícono. Toca Compartir, luego «Agregar a inicio», y sigue desde ahí.</p></div>`;
+  if (ios && !installed) h += `<div class="card warn"><h2>Estás en Safari</h2><p>Lo que avances aquí no pasa al ícono. Toca el menú de Safari (las rayitas), Compartir y «Agregar a inicio». Luego sigue desde el ícono.</p></div>`;
   if (saveFailed) h += '<div class="card warn"><h2>No se está guardando tu avance</h2><p>El navegador no deja guardar. Cierra la navegación privada y abre la app desde su ícono.</p></div>';
   if (st.cur) h += `<div class="card today"><p class="kick">Te quedaste a la mitad</p><h2>${dayOf(st.cur.d).what}</h2><p>Semana ${st.cur.w}, ${dayOf(st.cur.d).name.toLowerCase()}. Paso ${Math.min(st.cur.i + 1, st.cur.steps.length)} de ${st.cur.steps.length}.</p><button class="btn main" data-a="resume">Seguir donde me quedé</button></div>`;
   const other = (x) => x && !(st.cur && st.cur.w === x.w && st.cur.d === x.d);
-  if (a.wk === 0) h += `<div class="card today"><p class="kick">${daysBetween(now(), START) === 1 ? 'Falta 1 día' : `Faltan ${daysBetween(now(), START)} días`}</p><h2>Empiezas el lunes 4 de enero</h2><p>Antes, haz la prueba EF SET de 50 minutos. Si hoy tienes ganas, puedes adelantar la primera sesión.</p><p><a href="https://efset.org/ef-set-50" target="_blank" rel="noopener">Abrir EF SET</a></p>${other({ w: 1, d: 'lun' }) && !st.done['1-lun'] ? '<button class="btn" data-a="start" data-w="1" data-d="lun">Adelantar el lunes</button>' : ''}</div>`;
+  if (a.wk === 0) h += `<div class="card today"><p class="kick">${daysBetween(now(), START) === 1 ? 'Falta 1 día' : `Faltan ${daysBetween(now(), START)} días`}</p><h2>Empiezas el lunes 4 de enero</h2><p>Antes, haz la prueba EF SET de 50 minutos.${st.done['1-lun'] ? '' : ' Si hoy tienes ganas, puedes adelantar la primera sesión.'}</p><p><a href="https://efset.org/ef-set-50" target="_blank" rel="noopener">Abrir EF SET</a></p>${other({ w: 1, d: 'lun' }) && !st.done['1-lun'] ? '<button class="btn" data-a="start" data-w="1" data-d="lun">Adelantar el lunes</button>' : ''}</div>`;
   else if (other(a.now)) h += sessCard(a.now, 'Hoy toca', !st.cur);
   else if (a.doneToday) h += '<div class="card"><h2>Listo por hoy</h2><p>Ya hiciste la sesión que tocaba.</p></div>';
   else if (a.free) h += '<div class="card"><h2>Hoy es día libre</h2><p>Viernes y sábado no hay sesión.</p></div>';
