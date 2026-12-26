@@ -351,12 +351,13 @@ async function checkOffline() {
   if (el) el.textContent = t;
 }
 function ajustesView() {
+  loadVoices();
   const v = pickVoice();
   return `<header class="head"><h1>Ajustes</h1></header>${msg()}
     <div class="card"><h2>Tu ruta</h2><p>Ahora usas la Ruta ${st.route}. A es para nivel A1 o A2; B, para B1 o más.</p><button class="btn" data-a="swap">Cambiar a la Ruta ${st.route === 'A' ? 'B' : 'A'}</button>
       <label for="ef">Mi resultado en EF SET</label><select id="ef" data-c="ef"><option value="">Todavía no la hago</option>${['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map((l) => `<option ${st.efset === l ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     <div class="card"><h2>Respaldo</h2><p>${st.lastBackup ? `Último respaldo: ${toDate(st.lastBackup).toLocaleDateString('es-MX', { day: 'numeric', month: 'long' })}.` : 'Todavía no guardas ninguno.'} Si borras el ícono, el avance se puede perder.</p><button class="btn main" data-a="export">Guardar respaldo</button><label class="btn file">Recuperar un respaldo<input type="file" accept=".json,application/json" data-c="import"></label></div>
-    <div class="card"><h2>Voz</h2><p>${!hasSpeech ? 'Este navegador no tiene voz.' : v ? `Voz en uso: ${esc(v.name)}.` : 'No encontré una voz en inglés. En el iPhone se descarga en Ajustes, Accesibilidad, Contenido leído, Voces.'}</p><label for="ac">Acento</label><select id="ac" data-c="accent"><option value="en-US" ${st.accent === 'en-US' ? 'selected' : ''}>Estados Unidos</option><option value="en-GB" ${st.accent === 'en-GB' ? 'selected' : ''}>Reino Unido</option></select><button class="btn" data-a="say" data-t="Good morning. The report is ready.">Probar la voz</button><p class="tip">Si no se oye, quita el modo silencio del iPhone.</p></div>
+    <div class="card"><h2>Voz</h2><p>${!hasSpeech ? 'Este navegador no tiene voz.' : v ? `Voz en uso: ${esc(v.name)}.` : 'No encontré una voz en inglés. En el iPhone, abre Ajustes, entra a Accesibilidad y busca «Voces».'}</p><label for="ac">Acento</label><select id="ac" data-c="accent"><option value="en-US" ${st.accent === 'en-US' ? 'selected' : ''}>Estados Unidos</option><option value="en-GB" ${st.accent === 'en-GB' ? 'selected' : ''}>Reino Unido</option></select><button class="btn" data-a="say" data-t="Good morning. The report is ready.">Probar la voz</button><p class="tip">Si no se oye, quita el modo silencio del iPhone.</p></div>
     <div class="card"><h2>Sin internet</h2><p id="offline">${esc(offline)}</p><p class="tip">Las lecciones del British Council y EF SET sí necesitan conexión.</p></div>
     <div class="card"><h2>Tus datos</h2><p>Todo se queda en este teléfono. La app no manda nada a ningún lado.</p><button class="btn" data-a="wipe">Empezar de cero</button></div>`;
 }
