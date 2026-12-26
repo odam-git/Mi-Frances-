@@ -1,1 +1,27 @@
-<!doctype html><meta name="robots" content="noindex"><title>Prueba de tamaño</title><body style="margin:0"><iframe title="app" src="./index.html" style="width:390px;height:760px;border:0" allow="microphone; clipboard-write"></iframe>
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Prueba temporal</title><style>body{margin:0;font:14px sans-serif}iframe{border:0;border-right:4px solid #888;float:left}</style><pre id="log"></pre><div id="f"></div>
+<script src="./content.js"></script><script src="./engine.js"></script><script>
+const KEY='mi-ingles:v1',Q=new URLSearchParams(location.search),W=+(Q.get('w')||390),log=t=>document.getElementById('log').textContent+=t+'\n';
+const frame=()=>new Promise(ok=>{const f=document.createElement('iframe');f.width=W;f.height=+(Q.get('h')||844);f.allow='microphone; clipboard-write';f.onload=()=>ok(f);f.src='./index.html';document.getElementById('f').append(f)});
+const get=()=>JSON.parse(localStorage.getItem(KEY));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function seed(r,w,d,i,today){const s=freshState();s.route=r;if(i!==''){s.cur={w,d,steps:buildSession(s,w,d,today),i:+i,ok:0,total:0}}localStorage.setItem(KEY,JSON.stringify(s))}
+(async()=>{
+ const today=dayKey(new Date());
+ if(Q.get('s'))for(const x of Q.get('s').split(',')){const [r,w,d,i,act]=x.split('-');seed(r,+w,d,i,today);const f=await frame();const D=f.contentDocument;const b=D.querySelector('[data-a=resume]');if(b)b.click();if(act)for(const a of act.split('.')){const e=D.querySelector(a==='x'?'[data-a=giveup]':a==='o'?'[data-a=opt]':'[data-t='+a+']');e&&e.click()}if(Q.get('y'))f.contentWindow.scrollTo(0,+Q.get('y'))}
+ if(Q.get('run')){for(const x of Q.get('run').split(',')){const [r,w,d]=x.split('-');seed(r,+w,d,0,today);let f=await frame(),D=f.contentDocument;D.querySelector('[data-a=resume]').click();let n=0,over=[],tiny=[];
+  const L=WEEKS[w-1][r];
+  while(n++<120){const c=get().cur;let s=c&&c.steps[c.i];const q=y=>D.querySelector(y);if(!s)break;
+   const chk=()=>{if(D.scrollingElement.scrollWidth>W)over.push(s.k+c.i);D.querySelectorAll('button,.btn').forEach(b=>{const h=b.getBoundingClientRect();if(h.height<43)tiny.push(s.k+':'+b.textContent)})};chk();
+   if(n===6){f.remove();f=await frame();D=f.contentDocument;D.querySelector('[data-a=resume]').click();if(get().cur.i!==c.i)log('MAL retomar')}
+   const send=v=>{q('#ans').value=v;q('form').requestSubmit()};
+   if(s.k==='talk'){q('[data-h=bien]').click();break}
+   if(['new','rule','read','say','sayw'].includes(s.k)){q('#next').click();continue}
+   if(s.k==='write'){const t=q('#txt');t.value='Hello';t.dispatchEvent(new Event('input',{bubbles:true}));q('#next').click();continue}
+   const e=s.k==='ex'?(s.s==='g'?L.gx:L.r.q)[s.n]:null,me=s.id&&cardInfo(s.id);
+   if(q('.opts')){const t=e?e[3][e[4]]:me.es;[...D.querySelectorAll('[data-a=opt]')].find(b=>b.textContent===t).click()}
+   else if(!e)send(me.en);else if(e[0]==='w')send(e[3][0]);else if(e[0]==='d')send(e[1]);
+   else{for(const t of e[1].replace(/[.?!]$/,'').split(' ')){[...D.querySelectorAll('[data-a=put]')].find(b=>b.textContent.toLowerCase()===t.toLowerCase()).click()}q('[data-a=order]').click()}
+   if(!q('.result.ok'))log('MAL '+JSON.stringify(s));chk();q('#next').click()}
+  const F=D.querySelector('[data-a=finish]');if(F)F.click();const z=get();log(x+': '+n+' pasos, guardada '+JSON.stringify(z.done[w+'-'+d])+', desborda ['+over+'], botones chicos ['+[...new Set(tiny)]+']');f.remove()}log('FIN')}
+})();
+</script>
