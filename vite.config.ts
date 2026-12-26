@@ -31,6 +31,9 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // Mi Inglés vive en la subcarpeta mi-ingles/ con su propio guardado: esta app no la toca.
+        globIgnores: ['**/node_modules/**/*', 'mi-ingles/**'],
+        navigateFallbackDenylist: [/\/mi-ingles(\/|$)/],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/i,
