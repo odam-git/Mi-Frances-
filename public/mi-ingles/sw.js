@@ -1,6 +1,6 @@
 // Guarda la app completa en el teléfono para que abra sin internet.
 // Al cambiar cualquier archivo, sube el número de la versión.
-const CACHE = 'mi-ingles-1';
+const CACHE = 'mi-ingles-2';
 const FILES = ['./index.html', './app.css', './content.js', './engine.js', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
@@ -16,6 +16,7 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  const wanted = e.request.mode === 'navigate' ? './index.html' : e.request;
+  const home = new URL('./', self.registration ? self.registration.scope : location.href).pathname;
+  const wanted = new URL(e.request.url).pathname === home ? './index.html' : e.request;
   e.respondWith(caches.open(CACHE).then((c) => c.match(wanted, { ignoreSearch: true })).then((hit) => hit || fetch(e.request)));
 });

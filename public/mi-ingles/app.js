@@ -275,7 +275,7 @@ function sessionView() {
 function testView() {
   if (V.t === undefined) {
     const inst = ios && !installed ? `<div class="card warn"><h2>Primero ponla en tu pantalla de inicio</h2><p>El avance que hagas en Safari no pasa al ícono. Toca Compartir, luego «Agregar a inicio», y abre Mi Inglés desde ahí.</p></div>` : '';
-    return `<main class="step"><p class="kick">Mi Inglés</p><h1>Quince minutos al día, cuatro semanas</h1><p>Contesta ${TEST.length} preguntas y te digo con qué ruta empezar. Si no sabes una, dilo: así sale mejor.</p>${inst}<button class="btn main" data-a="teststart">Empezar la prueba</button>
+    return `<main class="step"><p class="kick">Mi Inglés</p><h1>Inglés para tu trabajo, en sesiones cortas</h1><p>Contesta ${TEST.length} preguntas y te digo con qué ruta empezar. Si no sabes una, dilo: así sale mejor.</p>${inst}<button class="btn main" data-a="teststart">Empezar la prueba</button>
       <h2>¿Ya hiciste EF SET?</h2><p>Entonces elige tu ruta directo.</p><div class="row"><button class="btn" data-a="route" data-r="A">Salí A1 o A2</button><button class="btn" data-a="route" data-r="B">Salí B1 o más</button></div>
       <p><label class="btn file">Tengo un respaldo<input type="file" accept=".json,application/json" data-c="import"></label></p>${msg()}</main>`;
   }
